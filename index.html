@@ -40,6 +40,10 @@
     .yesno-table th,.yesno-table td { border-bottom:1px solid #e5e7eb; padding:0.12rem 0.25rem; text-align:center; line-height:1.15; }
     .yesno-table th:first-child,.yesno-table td:first-child { text-align:left; }
     .yesno-table th { background:#f3f4f6; }
+    .erep-fields { display:flex; gap:0.35rem; align-items:center; }
+    .erep-fields label { display:flex; align-items:center; gap:0.2rem; font-size:0.72rem; color:#6b7280; white-space:nowrap; margin:0; }
+    .erep-fields label input { width:4.5rem; }
+    .erep-fields > input { flex:1; min-width:6rem; }
     .yesno-table.yesno-compact th,.yesno-table.yesno-compact td { padding:0.18rem 0.3rem; line-height:1.2; }
     details summary { cursor:pointer; font-size:0.9rem; font-weight:600; margin-bottom:0.4rem; }
     details[open] summary { margin-bottom:0.6rem; }
@@ -305,7 +309,7 @@
               <tr><td>LYLEOO</td><td><input type="radio" name="lyleooPresent" value="oui"/></td><td><input type="radio" name="lyleooPresent" value="non"/></td><td><input type="radio" name="lyleooActif" value="oui"/></td><td><input type="radio" name="lyleooActif" value="non"/></td><td><input type="text" name="lyleooScore"/></td></tr>
               <tr><td>VISIOFICE X</td><td><input type="radio" name="visioPresent" value="oui"/></td><td><input type="radio" name="visioPresent" value="non"/></td><td><input type="radio" name="visioActif" value="oui"/></td><td><input type="radio" name="visioActif" value="non"/></td><td><input type="text" name="visioScore"/></td></tr>
               <tr><td>OOMADE</td><td><input type="radio" name="oomadePresent" value="oui"/></td><td><input type="radio" name="oomadePresent" value="non"/></td><td><input type="radio" name="oomadeActif" value="oui"/></td><td><input type="radio" name="oomadeActif" value="non"/></td><td><input type="text" name="oomadeScore"/></td></tr>
-              <tr><td>E REPUTATION</td><td><input type="radio" name="erepPresent" value="oui"/></td><td><input type="radio" name="erepPresent" value="non"/></td><td><input type="radio" name="erepActif" value="oui"/></td><td><input type="radio" name="erepActif" value="non"/></td><td><input type="text" name="erepScore"/></td></tr>
+              <tr><td>E REPUTATION</td><td><input type="radio" name="erepPresent" value="oui"/></td><td><input type="radio" name="erepPresent" value="non"/></td><td><input type="radio" name="erepActif" value="oui"/></td><td><input type="radio" name="erepActif" value="non"/></td><td><div class="erep-fields"><label>Note<input type="text" name="erepNote" placeholder="ex : 4,6/5" inputmode="decimal"/></label><label>Nb avis<input type="text" name="erepNbAvis" placeholder="ex : 128" inputmode="numeric"/></label><input type="text" name="erepScore" placeholder="Commentaire"/></div></td></tr>
             </tbody>
           </table>
           <label for="comment2_0" class="subsection-title">Commentaire 2.0</label>
@@ -1074,7 +1078,8 @@
       {label:"OOMADE",present:"oomadePresent",actif:"oomadeActif",score:"oomadeScore"},
       {label:"E REPUTATION",present:"erepPresent",actif:"erepActif",score:"erepScore"},
     ];
-    const rows2_0=outils.map(o=>`<tr><td>${o.label}</td><td>${formatOuiNon(safeValue(data,o.present,""))}</td><td>${formatOuiNon(safeValue(data,o.actif,""))}</td><td>${safeValue(data,o.score,"")}</td></tr>`).join("");
+    const erepInfo=()=>{const n=safeValue(data,"erepNote",""),a=safeValue(data,"erepNbAvis",""),parts=[];if(n)parts.push("Note : "+n);if(a)parts.push(a+" avis");return parts.join(" · ");};
+    const rows2_0=outils.map(o=>{let sc=safeValue(data,o.score,"");if(o.label==="E REPUTATION"){const info=erepInfo();sc=[info,sc].filter(Boolean).join("<br>");}return `<tr><td>${o.label}</td><td>${formatOuiNon(safeValue(data,o.present,""))}</td><td>${formatOuiNon(safeValue(data,o.actif,""))}</td><td>${sc}</td></tr>`;}).join("");
     const slide2_0=`<section class="slide" data-slide-num="3">
       <h2 class="slide-title">2.0</h2>
       <table class="table"><thead><tr><th>Outil</th><th>Présent</th><th>Actif</th><th>Score</th></tr></thead><tbody>${rows2_0}</tbody></table>
